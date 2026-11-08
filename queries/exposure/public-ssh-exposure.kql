@@ -1,0 +1,39 @@
+// Name:      Linux devices accepting SSH from public IPs
+// Purpose:   Scope exposure for an OpenSSH advisory: which devices accepted inbound
+//            SSH from public addresses, by distro. Exposure only, NOT vulnerability.
+// Platform:  Sentinel Logs (uses TimeGenerated).
+//            For Defender Advanced Hunting, replace TimeGenerated with Timestamp.
+// Tables:    DeviceNetworkEvents, DeviceInfo
+//            (optional: DeviceTvmSoftwareInventory, see the commented block below)
+// MITRE:     T1021.004 Remote Services: SSH; T1190 Exploit Public-Facing Application
+// Caveats:   - No version check is performed. RHEL/Alma backport fixes, so upstream
+//              version numbers give false positives; use vendor advisories (RHSA/ALSA).
+//            - Misses hosts not onboarded to Defender, and internal-only SSH.
+//            - Only devices with a connection in the lookback window appear.
+// Credit     - Original KQL was shared by Steven Lim (https://www.linkedin.com/in/0x534c/).
+//	      - This is an extension to it 		
+// Last tested: 2026-11-06
+
+let Exposed = DeviceNetworkEvents
+    | where TimeGenerated > ago(90d)
+    | where ActionType == "InboundConnectionAccepted"
+    | where LocalPort == 22 and RemoteIPType == "Public"
+    | where InitiatingProcessFileName has "sshd"
+    | summarize
+        PublicSSHConnections = count(),
+        DistinctSourceIPs = dcount(RemoteIP),
+        LastSeen = max(TimeGenerated)
+        by DeviceId;
+Exposed
+| join kind=inner (
+    DeviceInfo
+    | summarize arg_max(TimeGenerated, DeviceName, OSDistribution, OSVersion) by DeviceId
+  ) on DeviceId
+// Optional: add installed OpenSSH version (table must be streamed to the workspace)
+// | join kind=leftouter (
+//     DeviceTvmSoftwareInventory
+//     | where SoftwareName has "openssh"
+//     | project DeviceId, SoftwareVersion
+//   ) on DeviceId
+| project DeviceName, OSDistribution, OSVersion, PublicSSHConnections, DistinctSourceIPs, LastSeen
+| sort by LastSeen desc

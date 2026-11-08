@@ -1,0 +1,29 @@
+// Name:      ThreatBook feed profile by source and country
+// Purpose:   Profile where the ARTEX and CyberStrikeAI feed infrastructure is hosted.
+//            This does NOT query your environment; it only describes the feeds.
+// Platform:  Defender Advanced Hunting or Sentinel Logs (no time field used)
+// Tables:    None (externaldata only; feed URLs must be publicly reachable)
+// MITRE:     TA0011 Command and Control (context only)
+// Caveats:   - Geolocation shows where servers sit, not who operates them.
+//            - Assumes one IP:port entry per line; non-IP lines are dropped.
+//            - Do not commit copies of the feed contents to this repo.
+// Credit     - Original KQL was shared by Steven Lim (https://www.linkedin.com/in/0x534c/)
+//            - This is an extension of it. 
+// Last tested: 2026-11-06
+
+let Artex = externaldata(Entry:string)
+    [h'https://threatbook.io/hubfs/Feeds/ARTEX.txt']
+    with (format='txt')
+    | extend Source = "ARTEX";
+let CyberStrikeAI = externaldata(Entry:string)
+    [h'https://threatbook.io/hubfs/Feeds/CSAI.txt']
+    with (format='txt')
+    | extend Source = "CyberStrikeAI";
+let Feeds = union Artex, CyberStrikeAI
+    | extend IPAddress = tostring(split(Entry, ":")[0])
+    | where isnotnull(parse_ipv4(IPAddress))
+    | distinct Source, IPAddress;
+Feeds
+| extend Country = tostring(geo_info_from_ip_address(IPAddress).country)
+| summarize UniqueIPs = dcount(IPAddress) by Source, Country
+| sort by UniqueIPs desc

@@ -1,0 +1,26 @@
+# Threat Hunting
+
+A growing collection of KQL hunting queries for Microsoft Defender Advanced Hunting and Microsoft Sentinel.
+
+## Queries
+
+| Query | Purpose | Tables | Platform |
+|---|---|---|---|
+| [feed-profile-by-country](queries/threat-intel/feed-profile-by-country.kql) | Profile where ThreatBook ARTEX / CyberStrikeAI feed infrastructure is hosted | `externaldata` only | Defender / Sentinel |
+| [feed-ioc-device-match](queries/threat-intel/feed-ioc-device-match.kql) | Find devices that contacted feed-listed IPs | `DeviceNetworkEvents` | Defender (Sentinel: swap `Timestamp`) |
+| [public-ssh-exposure](queries/exposure/public-ssh-exposure.kql) | Scope Linux devices accepting SSH from public IPs, by distro | `DeviceNetworkEvents`, `DeviceInfo` | Sentinel (Defender: swap `TimeGenerated`) |
+
+## Notes
+
+- Defender Advanced Hunting tables use `Timestamp`; Log Analytics / Sentinel uses `TimeGenerated`.
+- In Sentinel, Defender XDR tables exist only if the Defender XDR connector streams them.
+- `externaldata` needs publicly reachable URLs. For recurring detections, load feeds into a Watchlist instead.
+- A feed match shows contact, not compromise. Triage before escalating.
+
+## Contributing
+
+See [docs/query-template.md](docs/query-template.md). Do not commit tenant data or copies of threat feeds.
+
+## Disclaimer
+
+Queries are provided as-is for defensive use. Test in your own environment before relying on them.
