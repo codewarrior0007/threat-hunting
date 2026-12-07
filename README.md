@@ -9,6 +9,7 @@ A growing collection of KQL hunting queries for Microsoft Defender Advanced Hunt
 | [feed-profile-by-country](queries/threat-intel/feed-profile-by-country.kql) | Profile where ThreatBook ARTEX / CyberStrikeAI feed infrastructure is hosted | `externaldata` only | Defender / Sentinel |
 | [feed-ioc-device-match](queries/threat-intel/feed-ioc-device-match.kql) | Find devices that contacted feed-listed IPs | `DeviceNetworkEvents` | Defender (Sentinel: swap `Timestamp`) |
 | [public-ssh-exposure](queries/exposure/public-ssh-exposure.kql) | Scope Linux devices accepting SSH from public IPs, by distro | `DeviceNetworkEvents`, `DeviceInfo` | Sentinel (Defender: swap `TimeGenerated`) |
+| [teams-turn-relay-abuse](queries/threat-intel/teams-turn-relay-abuse.kql) | Find non-Teams processes contacting Teams TURN relays (possible C2 tunnel) | `DeviceNetworkEvents` | Defender (Sentinel: swap `Timestamp`) |
 
 ## Notes
 
