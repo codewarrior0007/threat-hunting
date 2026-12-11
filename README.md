@@ -11,7 +11,7 @@ A growing collection of KQL hunting queries for Microsoft Defender Advanced Hunt
 | [public-ssh-exposure](queries/exposure/public-ssh-exposure.kql) | Scope Linux devices accepting SSH from public IPs, by distro | `DeviceNetworkEvents`, `DeviceInfo` | Sentinel (Defender: swap `TimeGenerated`) |
 | [teams-turn-relay-abuse](queries/threat-intel/teams-turn-relay-abuse.kql) | Find non-Teams processes contacting Teams TURN relays (possible C2 tunnel) | `DeviceNetworkEvents` | Defender (Sentinel: swap `Timestamp`) |
 | [nemesiis-cve-2026-142748](queries/cve/NemesIIS-CVE-2026-142748/) | Hunt IIS servers for NemesIIS (CVE-2026-142748): w3wp.exe child processes, file writes, outbound connections, IIS request logs | `DeviceProcessEvents`, `DeviceFileEvents`, `DeviceNetworkEvents`, `DeviceInfo`, `DeviceTvmSoftwareVulnerabilities`, `W3CIISLog`, `SecurityEvent` | Defender / Sentinel |
-| [CVE-2026-52910 pack](queries/cve/BPF-REUSEPORT-CVE-20206-52910/) | Linux kernel BPF reuseport use-after-free | Syslog, DeviceProcessEvents, DeviceFileEvents, DeviceTvmSoftwareVulnerabilities, DeviceInfo | Sentinel, Defender XDR |
+| [CVE-2026-52910 pack](queries/cve/BPF-REUSEPORT-CVE-20206-52910/) | Linux kernel BPF reuseport use-after-free | `Syslog`, `DeviceProcessEvents`, `DeviceFileEvents`, `DeviceTvmSoftwareVulnerabilities`, `DeviceInfo` | Sentinel, Defender XDR |
 
 
 ## Notes
