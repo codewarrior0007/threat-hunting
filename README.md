@@ -14,7 +14,7 @@ A growing collection of KQL hunting queries for Microsoft Defender Advanced Hunt
 | [CVE-2026-52910 pack](queries/cve/BPF-REUSEPORT-CVE-20206-52910/) | Linux kernel BPF reuseport use-after-free | `Syslog`, `DeviceProcessEvents`, `DeviceFileEvents`, `DeviceTvmSoftwareVulnerabilities`, `DeviceInfo` | Sentinel, Defender XDR |
 | [Exchange-OWA-CVE-2026-145693](queries/cve/Exchange-OWA-CVE-2026-145693/) | Hunt Exchange SE OWA XSS zero-day (CVE-2026-145693): mitigation tampering, related-campaign C2 and DNS, lure mail, plus PowerShell collection scripts and Sigma rules | `DnsEvents`, `CommonSecurityLog`, `EmailEvents`, `DeviceNetworkEvents`, `DeviceProcessEvents`, `DeviceFileEvents`, `DeviceTvmSoftwareInventory`, `W3CIISLog`, `Event` | Sentinel / Defender XDR |
 | [IIS-CVE-2026-105519](queries/cve/IIS-CVE-2026-105519) | Hunt IIS path-equivalence auth bypass (CVE-2026-105519): scope IIS hosts, review Defender IIS alerts, and flag request-log path variants | `DeviceInfo`, `DeviceTvmSoftwareVulnerabilities`, `AlertInfo`, `AlertEvidence`, `W3CIISLog` | Sentinel / Defender XDR |
-
+| [Java4Shell CVE-2026-114938](queries/cve/Java-CVE-2026-114938) | Exposure, post-exploitation and scanning hunts | 'DeviceTvmSoftwareVulnerabilities', 'DeviceInfo', 'DeviceProcessEvents', 'DeviceFileEvents', 'DeviceNetworkEvents', 'W3CIISLog' | Defender, Sentinel |
 
 ## Notes
 
