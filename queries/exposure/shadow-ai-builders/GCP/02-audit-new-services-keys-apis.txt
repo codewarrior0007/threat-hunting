@@ -1,0 +1,11 @@
+-- Logs Explorer | Cloud Audit Logs (Admin Activity)
+-- ATT&CK: T1098, T1528 | OWASP LLM: LLM06
+logName:"cloudaudit.googleapis.com%2Factivity"
+protoPayload.methodName=(
+  "google.cloud.run.v2.Services.CreateService"
+  OR "google.cloud.functions.v2.FunctionService.CreateFunction"
+  OR "google.iam.admin.v1.CreateServiceAccountKey"
+  OR "google.api.apikeys.v2.ApiKeys.CreateKey"
+  OR "google.api.serviceusage.v1.ServiceUsage.EnableService"
+  OR "google.api.serviceusage.v1.ServiceUsage.BatchEnableServices"
+)

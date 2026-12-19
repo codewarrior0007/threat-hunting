@@ -1,0 +1,7 @@
+# CloudWatch Logs Insights | CloudTrail
+# ATT&CK: T1190 | OWASP LLM: LLM02, LLM06
+fields @timestamp, userIdentity.arn, eventName, requestParameters.functionName, requestParameters.authType
+| filter eventSource = "lambda.amazonaws.com"
+| filter eventName like /CreateFunctionUrlConfig|UpdateFunctionUrlConfig/
+| filter requestParameters.authType = "NONE"
+| sort @timestamp desc

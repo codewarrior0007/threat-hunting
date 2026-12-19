@@ -1,0 +1,10 @@
+// ATT&CK: T1059.006 | OWASP LLM: LLM06
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl has_any ("api.anthropic.com", "api.openai.com",
+        "generativelanguage.googleapis.com", "api.mistral.ai", "api.groq.com")
+| where InitiatingProcessFileName in~ ("python.exe", "python3", "pythonw.exe",
+        "node.exe", "node", "deno.exe", "bun.exe")
+| summarize Calls = count(), Devices = dcount(DeviceId)
+            by InitiatingProcessAccountUpn, InitiatingProcessFileName, RemoteUrl
+| order by Calls desc

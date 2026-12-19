@@ -1,0 +1,10 @@
+// ATT&CK: T1528, T1078.004, T1098 | OWASP LLM: LLM06
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName in ("Consent to application", "Add service principal", "Add application",
+        "Add delegated permission grant", "Add app role assignment to service principal")
+| extend Actor = tostring(InitiatedBy.user.userPrincipalName),
+         App = tostring(TargetResources[0].displayName)
+| where isnotempty(Actor)
+| summarize Events = count(), Apps = make_set(App, 20), Ops = make_set(OperationName) by Actor
+| order by Events desc

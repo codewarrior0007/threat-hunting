@@ -1,0 +1,6 @@
+# CloudWatch Logs Insights | CloudTrail
+# ATT&CK: T1098.001 | OWASP LLM: LLM06
+fields @timestamp, userIdentity.arn, eventName, requestParameters.userName
+| filter eventSource = "iam.amazonaws.com"
+| filter eventName in ["CreateUser", "CreateAccessKey"]
+| sort @timestamp desc

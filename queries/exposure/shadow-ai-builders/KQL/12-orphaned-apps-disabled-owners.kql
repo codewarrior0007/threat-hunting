@@ -1,0 +1,13 @@
+// ATT&CK: T1078, T1098 | OWASP LLM: LLM06
+let Disabled = IdentityInfo
+| where TimeGenerated > ago(14d)
+| summarize arg_max(TimeGenerated, IsAccountEnabled) by AccountUPN
+| where IsAccountEnabled == false
+| project Owner = tolower(AccountUPN);
+AuditLogs
+| where TimeGenerated > ago(90d)
+| where OperationName in ("Add application", "Add service principal")
+| extend Owner = tolower(tostring(InitiatedBy.user.userPrincipalName)),
+         AppName = tostring(TargetResources[0].displayName)
+| join kind=inner Disabled on Owner
+| project TimeGenerated, Owner, AppName, OperationName

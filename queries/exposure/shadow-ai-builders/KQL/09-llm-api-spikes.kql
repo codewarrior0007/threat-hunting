@@ -1,0 +1,8 @@
+// ATT&CK: T1496 | OWASP LLM: LLM10
+DeviceNetworkEvents
+| where Timestamp > ago(14d)
+| where RemoteUrl has_any ("api.anthropic.com", "api.openai.com",
+        "generativelanguage.googleapis.com", "api.mistral.ai", "api.groq.com")
+| summarize Calls = count() by InitiatingProcessAccountUpn, bin(Timestamp, 1h)
+| where Calls > 500
+| order by Calls desc

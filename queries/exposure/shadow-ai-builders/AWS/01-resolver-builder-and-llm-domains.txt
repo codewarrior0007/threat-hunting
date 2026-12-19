@@ -1,0 +1,6 @@
+# CloudWatch Logs Insights | Route 53 Resolver query logs
+# ATT&CK: T1567 | OWASP LLM: LLM02
+fields @timestamp, query_name, srcids.instance, vpc_id
+| filter query_name like /(lovable\.app|replit\.(com|app)|repl\.co|bolt\.new|vercel\.app|netlify\.app|streamlit\.app|hf\.space|onrender\.com|railway\.app|pages\.dev|api\.anthropic\.com|api\.openai\.com|generativelanguage\.googleapis\.com)\.?$/
+| stats count() as hits by query_name, vpc_id
+| sort hits desc

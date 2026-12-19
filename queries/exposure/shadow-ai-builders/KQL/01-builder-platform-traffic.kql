@@ -1,0 +1,14 @@
+// ATT&CK: T1567 | OWASP LLM: LLM02
+let BuilderPlatforms = dynamic([
+    "lovable.app", "lovable.dev", "replit.com", "replit.app", "repl.co",
+    "bolt.new", "v0.dev", "vercel.app", "netlify.app", "streamlit.app",
+    "hf.space", "onrender.com", "railway.app", "pages.dev"]);
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl has_any (BuilderPlatforms)
+| summarize Hits = count(),
+            Users = dcount(InitiatingProcessAccountUpn),
+            FirstSeen = min(Timestamp),
+            LastSeen = max(Timestamp)
+            by RemoteUrl
+| order by Users desc

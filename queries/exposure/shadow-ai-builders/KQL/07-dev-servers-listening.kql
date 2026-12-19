@@ -1,0 +1,10 @@
+// ATT&CK: T1190 | OWASP LLM: LLM02, LLM06
+DeviceNetworkEvents
+| where Timestamp > ago(14d)
+| where ActionType == "ListeningConnectionCreated"
+| where InitiatingProcessFileName in~ ("python.exe", "python3", "node.exe", "node",
+        "streamlit.exe", "uvicorn.exe")
+| where LocalPort in (3000, 5000, 5173, 7860, 8000, 8080, 8501)
+| summarize Listens = count(), FirstSeen = min(Timestamp)
+            by DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName, LocalPort
+| order by Listens desc

@@ -1,0 +1,1 @@
+network.dns.questions.name = /.*(lovable\.app|replit\.com|replit\.app|repl\.co|bolt\.new|vercel\.app|netlify\.app|streamlit\.app|hf\.space)$/ nocase

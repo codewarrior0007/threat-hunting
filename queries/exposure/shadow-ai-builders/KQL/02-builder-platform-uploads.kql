@@ -1,0 +1,12 @@
+// ATT&CK: T1567, T1537 | OWASP LLM: LLM02
+let BuilderPlatforms = dynamic([
+    "lovable.app", "lovable.dev", "replit.com", "replit.app", "repl.co",
+    "bolt.new", "v0.dev", "vercel.app", "netlify.app", "streamlit.app",
+    "hf.space", "onrender.com", "railway.app", "pages.dev"]);
+CommonSecurityLog
+| where TimeGenerated > ago(14d)
+| where DestinationHostName has_any (BuilderPlatforms)
+| summarize SentMB = round(sum(todouble(SentBytes)) / 1048576, 2), Conns = count()
+            by SourceUserName, DestinationHostName
+| where SentMB > 50
+| order by SentMB desc

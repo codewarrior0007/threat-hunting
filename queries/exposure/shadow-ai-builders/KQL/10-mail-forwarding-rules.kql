@@ -1,0 +1,6 @@
+// ATLAS: AML.T0051.001 | ATT&CK: T1114.003 | OWASP LLM: LLM01
+OfficeActivity
+| where TimeGenerated > ago(14d)
+| where Operation in ("New-InboxRule", "Set-InboxRule")
+| where Parameters has_any ("ForwardTo", "RedirectTo", "ForwardAsAttachmentTo")
+| project TimeGenerated, UserId, ClientIP, Operation, Parameters

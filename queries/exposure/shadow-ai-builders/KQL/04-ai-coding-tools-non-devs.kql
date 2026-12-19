@@ -1,0 +1,10 @@
+// ATT&CK: T1059.006 | OWASP LLM: LLM06
+// Watchlist 'Developers': SearchKey = lowercase account name
+let Devs = _GetWatchlist('Developers') | project SearchKey;
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("cursor.exe", "windsurf.exe", "claude.exe", "codex.exe", "aider.exe")
+    or ProcessCommandLine has_any ("claude-code", "@openai/codex", "aider-chat")
+| where tolower(AccountName) !in (Devs)
+| summarize Runs = count(), LastSeen = max(Timestamp) by AccountName, FileName
+| order by Runs desc

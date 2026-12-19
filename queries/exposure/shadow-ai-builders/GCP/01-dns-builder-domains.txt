@@ -1,0 +1,4 @@
+-- Logs Explorer | Cloud DNS query logs
+-- ATT&CK: T1567 | OWASP LLM: LLM02
+resource.type="dns_query"
+jsonPayload.queryName=~"(lovable\\.app|replit\\.(com|app)|repl\\.co|bolt\\.new|vercel\\.app|netlify\\.app|streamlit\\.app|hf\\.space|onrender\\.com|railway\\.app|pages\\.dev)\\.$"

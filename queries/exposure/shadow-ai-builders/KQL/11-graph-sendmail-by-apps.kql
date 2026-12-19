@@ -1,0 +1,7 @@
+// ATLAS: AML.T0051.001 | ATT&CK: T1114.003 | OWASP LLM: LLM01
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(7d)
+| where RequestMethod == "POST" and RequestUri contains "/sendMail"
+| summarize Sends = count() by AppId, UserId, bin(TimeGenerated, 1h)
+| where Sends > 20
+| order by Sends desc

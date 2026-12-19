@@ -1,0 +1,9 @@
+// ATT&CK: T1195.001 | OWASP LLM: LLM03
+// Watchlist 'Developers': SearchKey = lowercase account name
+let Devs = _GetWatchlist('Developers') | project SearchKey;
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where ProcessCommandLine matches regex @"(npm|pnpm|yarn)\s+(i|install|add)\b|pip3?\s+install"
+| where tolower(AccountName) !in (Devs)
+| summarize Installs = count(), Cmds = make_set(ProcessCommandLine, 10) by AccountName
+| order by Installs desc

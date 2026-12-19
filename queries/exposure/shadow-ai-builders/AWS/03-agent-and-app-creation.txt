@@ -1,0 +1,7 @@
+# CloudWatch Logs Insights | CloudTrail
+# ATT&CK: T1098 | OWASP LLM: LLM06
+fields @timestamp, userIdentity.arn, eventSource, eventName
+| filter (eventSource = "bedrock.amazonaws.com" and eventName like /CreateAgent/)
+    or (eventSource = "amplify.amazonaws.com" and eventName like /CreateApp/)
+    or (eventSource = "apprunner.amazonaws.com" and eventName like /CreateService/)
+| sort @timestamp desc

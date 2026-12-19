@@ -1,0 +1,7 @@
+// ATT&CK: T1552.001 | OWASP LLM: LLM02
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where ActionType in ("FileCreated", "FileModified")
+| where FileName in~ (".env", ".env.local", "credentials.json", "secrets.json")
+| summarize Files = count() by InitiatingProcessAccountName, FolderPath
+| order by Files desc
