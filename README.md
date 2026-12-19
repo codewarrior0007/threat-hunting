@@ -17,6 +17,7 @@ A growing collection of KQL hunting queries for Microsoft Defender Advanced Hunt
 | [Java4Shell CVE-2026-114938](queries/cve/Java4Shell-CVE-2026-114938) | Exposure, post-exploitation and scanning hunts | `DeviceTvmSoftwareVulnerabilities`, `DeviceInfo`, `DeviceProcessEvents`, `DeviceFileEvents`, `DeviceNetworkEvents`, `W3CIISLog` | Defender, Sentinel |
 | [Oracle24Shell CVE-2026-127507](queries/cve/Oracle-CVE-2026-127507/) | Exposure, post-exploitation and scanning hunts | `DeviceTvmSoftwareInventory`, `DeviceTvmSoftwareVulnerabilities`, `DeviceProcessEvents`, `DeviceNetworkEvents`, `DeviceFileEvents`, `OracleListener_CL` | Defender, Sentinel |
 | [PHP2Shell CVE-2026-109618 / CVE-2026-109619](queries/cve/PHP-CVE-2026-109618-109619/) | Exposure, post-exploitation, persistence and log hunts | `DeviceTvmSoftwareVulnerabilities`, `DeviceProcessEvents`, `DeviceNetworkEvents`, `DeviceFileEvents`, `Syslog`, `W3CIISLog` | Defender, Sentinel |
+| [Shadow AI builders](queries/exposure/shadow-ai-builders) | Employee-built AI apps, agents and tooling hunts | `DeviceNetworkEvents`, `DeviceProcessEvents`, `DeviceFileEvents`, `CommonSecurityLog`, `AuditLogs`, `IdentityInfo`, `OfficeActivity`, `MicrosoftGraphActivityLogs` | Defender, Sentinel, AWS, GCP |
 
 ## Notes
 
